@@ -14,7 +14,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      CAP4K_REF: docs/issue-84-generator-boundary-spec
+      CAP4K_REF: master
 
     steps:
       - name: Checkout only-engine

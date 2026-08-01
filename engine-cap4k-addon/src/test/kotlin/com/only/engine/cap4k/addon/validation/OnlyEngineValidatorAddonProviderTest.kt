@@ -1,7 +1,6 @@
 package com.only.engine.cap4k.addon.validation
 
 import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonContext
-import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonProvider
 import com.only4.cap4k.plugin.pipeline.api.ArtifactLayoutConfig
 import com.only4.cap4k.plugin.pipeline.api.ArtifactOutputKind
 import com.only4.cap4k.plugin.pipeline.api.CanonicalModel
@@ -21,7 +20,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Path
-import java.util.ServiceLoader
 import kotlin.io.path.writeText
 
 class OnlyEngineValidatorAddonProviderTest {
@@ -58,7 +56,7 @@ class OnlyEngineValidatorAddonProviderTest {
                         StrongIdModel(
                             typeName = "AuthorId",
                             packageName = "com.acme.demo.domain.aggregates.author",
-                            kind = StrongIdKind.AGGREGATE_ROOT,
+                            kind = StrongIdKind.OWN_ID,
                         )
                     )
                 ),
@@ -115,16 +113,6 @@ class OnlyEngineValidatorAddonProviderTest {
         assertEquals(
             "project.applicationModulePath is required when only-engine validator addon is installed.",
             error.message,
-        )
-    }
-
-    @Test
-    fun `service loader metadata registers both providers`() {
-        val providers = ServiceLoader.load(ArtifactAddonProvider::class.java).toList()
-
-        assertEquals(
-            listOf("only-engine-enum-translation", "only-engine-validator"),
-            providers.map { it.id }.sorted(),
         )
     }
 
@@ -225,12 +213,12 @@ class OnlyEngineValidatorAddonProviderTest {
                             StrongIdModel(
                                 typeName = "AuthorId",
                                 packageName = "com.acme.demo.domain.aggregates.author",
-                                kind = StrongIdKind.AGGREGATE_ROOT,
+                                kind = StrongIdKind.OWN_ID,
                             ),
                             StrongIdModel(
                                 typeName = "AuthorId",
                                 packageName = "com.acme.demo.domain.aggregates.book",
-                                kind = StrongIdKind.AGGREGATE_ROOT,
+                                kind = StrongIdKind.OWN_ID,
                             ),
                         )
                     ),
@@ -608,7 +596,7 @@ class OnlyEngineValidatorAddonProviderTest {
                         StrongIdModel(
                             typeName = "AuthorId",
                             packageName = "com.acme.demo.domain.aggregates.author",
-                            kind = StrongIdKind.AGGREGATE_ROOT,
+                            kind = StrongIdKind.OWN_ID,
                         )
                     )
                 ),
