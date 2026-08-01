@@ -1,9 +1,9 @@
 # engine-cap4k-addon
 
-This module contributes only-engine artifacts to cap4k through the cap4k
-artifact addon SPI. The addon depends on
+This module contributes only-engine artifacts to cap4k through a cap4k
+Pipeline Extension. The extension depends on
 `com.only4:cap4k-plugin-pipeline-api` at compile time only; cap4k provides the
-SPI classes when it loads the addon.
+SPI classes when it loads the extension.
 
 ## Addons
 
@@ -11,20 +11,29 @@ SPI classes when it loads the addon.
 components for cap4k canonical shared and aggregate-local enums.
 
 `only-engine-validator` generates application-module Bean Validation annotation
-types from a JSON manifest. Install the addon provider with `cap4kAddon(...)`;
-the `addons.provider("only-engine-validator")` block only supplies provider
-options:
+types from a JSON manifest. Install the `only-engine` extension through the
+`cap4kPipelineExtension` dependency configuration. Contribution options are
+configured separately by extension provider ID and contribution ID:
 
 ```kotlin
 plugins {
     id("com.only4.cap4k")
 }
 
-cap4k {
-    cap4kAddon("com.only.engine:engine-cap4k-addon:<version>")
+dependencies {
+    cap4kPipelineExtension("com.only.engine:engine-cap4k-addon:<version>")
+}
 
-    addons.provider("only-engine-validator") {
-        option("manifestFile", layout.projectDirectory.file("validation/validators.json").asFile.absolutePath)
+cap4k {
+    pipelineExtensions {
+        provider("only-engine") {
+            contribution("only-engine-validator") {
+                option(
+                    "manifestFile",
+                    layout.projectDirectory.file("validation/validators.json").asFile.absolutePath,
+                )
+            }
+        }
     }
 }
 ```

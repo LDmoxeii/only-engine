@@ -1,7 +1,6 @@
 package com.only.engine.cap4k.addon.translation
 
 import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonContext
-import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonProvider
 import com.only4.cap4k.plugin.pipeline.api.ArtifactLayoutConfig
 import com.only4.cap4k.plugin.pipeline.api.ArtifactOutputKind
 import com.only4.cap4k.plugin.pipeline.api.CanonicalModel
@@ -18,7 +17,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.util.ServiceLoader
 
 class OnlyEngineEnumTranslationAddonProviderTest {
 
@@ -68,16 +66,6 @@ class OnlyEngineEnumTranslationAddonProviderTest {
         assertEquals(
             "video_post_order_priority_code_to_desc",
             items.single { it.outputPath.endsWith("OrderPriorityTranslation.kt") }.context["translationTypeValue"],
-        )
-    }
-
-    @Test
-    fun `service loader metadata registers provider`() {
-        val providers = ServiceLoader.load(ArtifactAddonProvider::class.java).toList()
-
-        assertEquals(
-            listOf("only-engine-enum-translation", "only-engine-validator"),
-            providers.map { it.id }.sorted(),
         )
     }
 
