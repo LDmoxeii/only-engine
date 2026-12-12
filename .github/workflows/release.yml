@@ -22,7 +22,7 @@ jobs:
       - name: Checkout cap4k
         uses: actions/checkout@v4
         with:
-          repository: LDmoxeii/cap4k
+          repository: LDmoxeii/keel
           path: cap4k
 
       - name: Set up JDK 17
