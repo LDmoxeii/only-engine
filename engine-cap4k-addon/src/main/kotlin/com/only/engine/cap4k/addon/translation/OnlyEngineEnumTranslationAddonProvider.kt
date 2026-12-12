@@ -1,14 +1,14 @@
 package com.only.engine.cap4k.addon.translation
 
-import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonContext
-import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonProvider
-import com.only4.cap4k.plugin.pipeline.api.ArtifactLayoutResolver
-import com.only4.cap4k.plugin.pipeline.api.ArtifactOutputKind
-import com.only4.cap4k.plugin.pipeline.api.ArtifactPlanItem
-import com.only4.cap4k.plugin.pipeline.api.CanonicalEnumCatalog
-import com.only4.cap4k.plugin.pipeline.api.CanonicalEnumDescriptor
-import com.only4.cap4k.plugin.pipeline.api.ConflictPolicy
-import com.only4.cap4k.plugin.pipeline.api.ProjectConfig
+import com.only4.keel.plugin.pipeline.api.ArtifactAddonContext
+import com.only4.keel.plugin.pipeline.api.ArtifactAddonProvider
+import com.only4.keel.plugin.pipeline.api.ArtifactLayoutResolver
+import com.only4.keel.plugin.pipeline.api.ArtifactOutputKind
+import com.only4.keel.plugin.pipeline.api.ArtifactPlanItem
+import com.only4.keel.plugin.pipeline.api.CanonicalEnumCatalog
+import com.only4.keel.plugin.pipeline.api.CanonicalEnumDescriptor
+import com.only4.keel.plugin.pipeline.api.ConflictPolicy
+import com.only4.keel.plugin.pipeline.api.ProjectConfig
 import java.util.Locale
 
 class OnlyEngineEnumTranslationAddonProvider : ArtifactAddonProvider {

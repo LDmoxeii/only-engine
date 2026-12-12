@@ -1,17 +1,17 @@
 package com.only.engine.cap4k.addon.translation
 
-import com.only4.cap4k.plugin.pipeline.api.ArtifactAddonContext
-import com.only4.cap4k.plugin.pipeline.api.ArtifactLayoutConfig
-import com.only4.cap4k.plugin.pipeline.api.ArtifactOutputKind
-import com.only4.cap4k.plugin.pipeline.api.CanonicalModel
-import com.only4.cap4k.plugin.pipeline.api.ConflictPolicy
-import com.only4.cap4k.plugin.pipeline.api.EntityModel
-import com.only4.cap4k.plugin.pipeline.api.EnumItemModel
-import com.only4.cap4k.plugin.pipeline.api.FieldModel
-import com.only4.cap4k.plugin.pipeline.api.ProjectConfig
-import com.only4.cap4k.plugin.pipeline.api.ProjectLayout
-import com.only4.cap4k.plugin.pipeline.api.SharedEnumDefinition
-import com.only4.cap4k.plugin.pipeline.api.TemplateConfig
+import com.only4.keel.plugin.pipeline.api.ArtifactAddonContext
+import com.only4.keel.plugin.pipeline.api.ArtifactLayoutConfig
+import com.only4.keel.plugin.pipeline.api.ArtifactOutputKind
+import com.only4.keel.plugin.pipeline.api.CanonicalModel
+import com.only4.keel.plugin.pipeline.api.ConflictPolicy
+import com.only4.keel.plugin.pipeline.api.EntityModel
+import com.only4.keel.plugin.pipeline.api.EnumItemModel
+import com.only4.keel.plugin.pipeline.api.FieldModel
+import com.only4.keel.plugin.pipeline.api.ProjectConfig
+import com.only4.keel.plugin.pipeline.api.ProjectLayout
+import com.only4.keel.plugin.pipeline.api.SharedEnumDefinition
+import com.only4.keel.plugin.pipeline.api.TemplateConfig
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -99,7 +99,6 @@ class OnlyEngineEnumTranslationAddonProviderTest {
                 basePackage = "com.acme.demo",
                 layout = ProjectLayout.MULTI_MODULE,
                 modules = mapOf("adapter" to "demo-adapter"),
-                sources = emptyMap(),
                 generators = emptyMap(),
                 templates = TemplateConfig("ddd-default", emptyList(), ConflictPolicy.OVERWRITE),
                 artifactLayout = ArtifactLayoutConfig(),

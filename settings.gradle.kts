@@ -32,8 +32,8 @@ providers.gradleProperty("onlyEngine.cap4kCompositePath")
         }
         includeBuild(cap4kDir) {
             dependencySubstitution {
-                substitute(module("com.only4:cap4k-plugin-pipeline-api"))
-                    .using(project(":cap4k-plugin-pipeline-api"))
+                substitute(module("io.github.ldmoxeii:keel-generator-api"))
+                    .using(project(":generator:keel-generator-api"))
             }
         }
     }
